@@ -45,8 +45,10 @@ function show(headline, results = []) {
   find('strip').replaceChildren(...squares);
   find('strip').hidden = results.length === 0;
   find('hint').textContent = isPerfect
-    ? 'That was one character. The real trial goes further: you find the cause yourself, then design for new rules.'
-    : 'Like in the real trial, you see how many tests passed, not which ones.';
+    ? 'That was one character. In a full trial, you also find the cause yourself and design for new rules.'
+    : 'Like in a full trial, you see how many tests passed, not which ones.';
+  find('next').hidden = !isPerfect;
+  find('result').scrollIntoView({ block: 'nearest' });
 }
 
 find('challenge').addEventListener('submit', async (event) => {

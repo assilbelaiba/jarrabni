@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Jarrabni: show companies how you solve problems</title>
-    <meta name="description" content="Students solve a short, realistic problem. Hidden tests score the code, and companies see who to interview. AI is allowed.">
+    <meta name="description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jarrabni: show companies how you solve problems">
-    <meta property="og:description" content="Students solve a short, realistic problem. Hidden tests score the code, and companies see who to interview. AI is allowed.">
+    <meta property="og:description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
     <meta property="og:url" content="https://ye-181107.github.io/jarrabni/">
     <meta property="og:image" content="https://ye-181107.github.io/jarrabni/images/cover.jpg">
     <meta property="og:image:width" content="1200">
@@ -17,74 +17,28 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <script type="module" src="js/challenge.js"></script>
 </head>
 <body>
 <header class="site-header">
-    <span class="brand"><img src="favicon.svg" alt="" width="28" height="28">Jarrabni</span>
-    <span class="muted">Early version</span>
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Jarrabni</a>
+    <nav aria-label="Main">
+        <a href="companies.html">Companies</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="hiring.html">I'm hiring</a>
+    </nav>
+
 </header>
 
-<main>
-    <section class="hero">
-        <div>
-            <h1>Show companies how you solve problems</h1>
-            <p class="lead">Finding an internship is hard when your CV is almost empty. Jarrabni means "try me" in Arabic: a student solves a short, realistic problem, and companies see the work.</p>
-        </div>
-        <form id="challenge" class="card" aria-labelledby="challenge-title">
-            <h2 id="challenge-title">Try a tiny one</h2>
-            <p>A customer paid for delivery with a cart of exactly 50 DT. Fix the code.</p>
-            <textarea id="code" rows="9" wrap="off" aria-label="The code to fix" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
-            <div class="actions">
-                <button type="submit" id="run" disabled>Test my code</button>
-                <button type="button" id="reset" class="secondary">Start again</button>
-            </div>
-            <div class="outcome" id="result" hidden>
-                <p id="headline" class="headline" role="status"></p>
-                <div id="strip" class="test-strip" aria-hidden="true"></div>
-                <p id="hint" class="help"></p>
-            </div>
-        </form>
-    </section>
-
-    <section>
-        <h2>Three levels</h2>
-        <p>The first trial is the cart of a small online shop. Students work on their own PC, with any tools they like.</p>
-        <ol class="levels">
-            <li><h3>Fix</h3><p>You know where the bug is. Repair it without breaking anything else.</p></li>
-            <li><h3>Diagnose</h3><p>You only get the customer's complaint. Find the cause and explain it.</p></li>
-            <li><h3>Design</h3><p>The rules change. Choose a solution, then defend three of your decisions.</p></li>
-        </ol>
-        <figure tabindex="0"><img src="images/trial.webp" width="1995" height="2191" loading="lazy" alt="The trial page: four numbered steps at the top, the problem on the left, and what to do on the right."></figure>
-    </section>
-
-    <section>
-        <h2>Hidden tests give the score</h2>
-        <p>Students see how many tests passed, never which ones, and they get three tries per level. Part of the tests are new for every try, so shared answers don't help much.</p>
-        <figure tabindex="0"><img src="images/result.webp" width="1995" height="1439" loading="lazy" alt="A result page: a score out of 100, with a small square for every hidden test, green when it passed."></figure>
-    </section>
-
-    <section>
-        <h2>Companies see the work, then decide</h2>
-        <p>The ranking helps a company choose who to meet. For each student, it can read the code and the explanations, and print questions for the interview. The final choice is always made by a person.</p>
-        <figure tabindex="0"><img src="images/companies.webp" width="1995" height="1223" loading="lazy" alt="The company page: a table of candidates with their rank, name, score and the company's decision."></figure>
-        <p class="help">The students in these pictures are invented.</p>
-    </section>
-
-    <section>
-        <h2>Three choices behind it</h2>
-        <ul class="choices">
-            <li><strong>AI is allowed.</strong> People use it at work too. What counts is whether you understand and can defend what you send.</li>
-            <li><strong>The practice problems are made up.</strong> Companies never get free work out of students.</li>
-            <li><strong>Privacy first.</strong> The public ranking shows nicknames. Companies see a name only if the student agrees.</li>
-        </ul>
-    </section>
-
-    <section class="card">
-        <h2>Would you trust a ranking like this?</h2>
-        <p>If you hire interns, or you are looking for an internship, tell me what is missing. The best place is a comment under the LinkedIn post that brought you here.</p>
-        <p class="help">The platform is an early version and isn't open to the public yet. Made by a computing student in Tunisia, with Claude Code. <a href="https://github.com/ye-181107/jarrabni-app">Read the code on GitHub</a>.</p>
-    </section>
+<main class="page">
+    <h1 class="big">Show companies how you solve problems</h1>
+    <ul class="menu">
+        <li><a href="companies.html"><strong>Companies</strong><span>Choose a company and take its trial</span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></a></li>
+        <li><a href="leaderboard.html"><strong>Leaderboard</strong><span>See the best scores</span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></a></li>
+        <li><a href="how-it-works.html"><strong>How it works</strong><span>Three levels, hidden tests, one score</span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></a></li>
+        <li><a href="hiring.html"><strong>I'm hiring</strong><span>Read the work and choose who to meet</span><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"></use></svg></a></li>
+    </ul>
+    <p class="about">Early version, made by a computing student in Tunisia with Claude Code. <a href="https://github.com/ye-181107/jarrabni-app">Read the code on GitHub</a>.</p>
 </main>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Free delivery · Jarrabni</title>
+    <meta name="description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jarrabni: show companies how you solve problems">
+    <meta property="og:description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
+    <meta property="og:url" content="https://ye-181107.github.io/jarrabni/demo-trial.html">
+    <meta property="og:image" content="https://ye-181107.github.io/jarrabni/images/cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/challenge.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Jarrabni</a>
+    <nav aria-label="Main">
+        <a href="companies.html" aria-current="page">Companies</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="hiring.html">I'm hiring</a>
+    </nav>
+    <a class="menu-link" href="./">Menu</a>
+
+</header>
+
+<main class="page">
+    <p><a href="demo-company.html">Back to Demo company</a></p>
+    <h1 id="trial-title">Free delivery</h1>
+    <div class="level-panel">
+        <article class="brief">
+            <h2>The problem</h2>
+            <p>An online shop charges 7 DT for delivery. From 50 DT, delivery is free.</p>
+            <p>A customer with a cart of <strong>exactly 50 DT</strong> still had to pay for it.</p>
+            <h3>Your job</h3>
+            <ul>
+                <li><code>deliveryFee(total)</code> must return <code>0</code> from 50 DT.</li>
+                <li>Smaller carts must still pay <code>7</code>.</li>
+                <li>Keep the function name. The tests call it.</li>
+            </ul>
+        </article>
+        <form id="challenge" class="card todo" novalidate>
+            <h2>What to do</h2>
+            <ol>
+                <li>
+                    <h3><label for="code">Fix the code here</label></h3>
+                    <textarea id="code" class="code" rows="10" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+                </li>
+                <li>
+                    <h3>Test it</h3>
+                    <div class="actions">
+                        <button type="submit" id="run" disabled>Test my code</button>
+                        <button type="button" id="reset" class="secondary">Start again</button>
+                    </div>
+                </li>
+            </ol>
+            <div class="outcome is-new" id="result" hidden>
+                <p id="headline" class="outcome-text" role="status"></p>
+                <div id="strip" class="test-strip" aria-hidden="true"></div>
+                <p id="hint" class="help"></p>
+                <a id="next" class="button" href="how-it-works.html" hidden>See the full trials</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
