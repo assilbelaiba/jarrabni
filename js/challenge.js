@@ -1,5 +1,4 @@
 import { el, find } from './dom.js';
-import { colorize, lineNumbers } from './highlight.js';
 
 const STARTER = `// Delivery costs 7 DT.
 // From 50 DT, it is free.
@@ -13,19 +12,9 @@ function deliveryFee(total) {
 `;
 const TESTS = [[5, 7], [20, 7], [49.999, 7], [50, 0], [50.001, 0], [120, 0]]; // [cart total, right fee]
 
-// A text box can't show colors, so its own text is invisible and a colored copy lies exactly behind it.
 const editor = find('code');
-function paint() {
-  find('gutter').textContent = lineNumbers(editor.value.split('\n').length);
-  find('code-colors').replaceChildren(...colorize(editor.value), '\n');
-  find('code-colors').scrollLeft = editor.scrollLeft;
-  find('code-colors').scrollTop = editor.scrollTop;
-  find('gutter').scrollTop = editor.scrollTop;
-}
 editor.value = STARTER;
-editor.addEventListener('input', paint);
-editor.addEventListener('scroll', paint);
-paint();
+find('run').disabled = false; // off in the HTML, so nobody can click before this script is ready
 
 function run(code) {
   return new Promise((resolve) => {
@@ -43,6 +32,7 @@ function run(code) {
 }
 
 function show(headline, results = []) {
+  find('result').hidden = false;
   find('headline').textContent = headline;
   const isPerfect = results.length > 0 && results.every(Boolean);
   find('result').classList.toggle('is-perfect', isPerfect);
@@ -53,6 +43,7 @@ function show(headline, results = []) {
     return square;
   });
   find('strip').replaceChildren(...squares);
+  find('strip').hidden = results.length === 0;
   find('hint').textContent = isPerfect
     ? 'That was one character. The real trial goes further: you find the cause yourself, then design for new rules.'
     : 'Like in the real trial, you see how many tests passed, not which ones.';
@@ -70,7 +61,6 @@ find('challenge').addEventListener('submit', async (event) => {
 });
 find('reset').addEventListener('click', () => {
   editor.value = STARTER;
-  paint();
-  show('No tests run yet');
+  find('result').hidden = true;
   editor.focus();
 });

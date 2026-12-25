@@ -1,4 +1,4 @@
-/* The look of the platform, for the public page about it. */
+/* Light and simple, with the same colors as the platform. */
 @font-face {
   font-family: "Recursive";
   src: url("fonts/recursive.woff2") format("woff2");
@@ -7,179 +7,135 @@
 }
 
 :root {
-  color-scheme: dark;
-  --page: #0d1f24;
-  --pane: #13292f;
-  --raised: #1b363d;
-  --line: #2a4a52;
-  --control-line: #6b929a;
-  --text: #e8f1f0;
-  --muted: #a6c0c3;
-  --accent: #ffd15c;        /* the main button, the open tab, the keyboard focus */
-  --accent-strong: #ffe08f;
-  --on-accent: #211a05;
-  --good: #7fdca4;
-  --bad: #ffa396;
-  --bad-tint: #3b2527;
-  --data: #7dbac6;          /* bars in tables */
-
-  --code-comment: #8fb0b5;
-  --code-string: #a5e3b9;
-  --code-keyword: #ffb581;
-  --code-value: #f7aed0;
-  --code-call: #93d3f7;
-
+  color-scheme: light;
+  --page: #ffffff;
+  --soft: #eef5f4;
+  --line: #cfdcdb;
+  --control-line: #6b8588;
+  --text: #10282d;
+  --muted: #486266;
+  --main: #0f5257;
+  --main-dark: #0a3b3f;
+  --on-main: #ffffff;
+  --mark: #ffd15c;
+  --good: #177a48;
+  --good-tint: #e3f5ea;
+  --bad: #b3261e;
   --font: "Recursive", system-ui, "Segoe UI", sans-serif;
-  --radius: 6px;
-  --bar: 3.25rem;           /* height of the title bar */
-  --status: 2.25rem;        /* height of the status bar */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-
 html { scrollbar-color: var(--control-line) var(--page); }
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--text);
-  font: 1rem/1.6 var(--font);
-  accent-color: var(--accent);
-  caret-color: var(--accent);
-}
-::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.6 var(--font); caret-color: var(--main); }
+::selection { background: var(--mark); color: var(--text); }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
 
 h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
-h3 { font-size: 1.0625rem; font-weight: 700; }
-p, ul, ol, dl, pre, figure { margin: 0; }
+h1 { max-width: 13ch; text-wrap: wrap; font-size: clamp(2.375rem, 5vw, 3.5rem); font-weight: 850; line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.015em; }
+h3 { font-size: 1.125rem; font-weight: 700; }
+p, ul, ol, figure { margin: 0; }
 p, li { max-width: 68ch; text-wrap: pretty; }
-strong { font-weight: 700; }
-a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
-
-/* One font file has both styles: MONO 0 is for reading, MONO 1 gives every character the same width. */
-pre, code, .code, #code { font-family: var(--font); font-variation-settings: "MONO" 1; font-variant-ligatures: none; tab-size: 2; }
-code { font-size: 0.925em; }
-pre code { font-size: 1em; }
-
+a { color: var(--main); text-underline-offset: 0.2em; }
 .muted, .help { color: var(--muted); }
-.help { font-size: 0.9rem; }
-.lead { margin-top: 0.625rem; color: var(--muted); font-size: 1.125rem; }
+.help { font-size: 0.9375rem; }
 
-/* ------------------------------------------------------------------ frame */
-.title-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-height: var(--bar);
-  padding: 0 1.25rem;
-  background: var(--pane);
-  border-bottom: 1px solid var(--line);
+.site-header, main { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+.site-header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.125rem; }
+.brand { display: flex; align-items: center; gap: 0.625rem; font-size: 1.125rem; font-weight: 800; }
+
+main { padding-bottom: 5rem; }
+section { margin-top: 5rem; }
+section > h2 + p { margin-top: 0.625rem; }
+section > .help { margin-top: 0.875rem; }
+.card { padding: 1.75rem; border-radius: 16px; background: var(--soft); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 2.5rem 4rem; align-items: center; margin-top: 2.5rem; }
+.lead { margin-top: 1.25rem; color: var(--muted); font-size: 1.25rem; }
+
+#challenge { display: grid; gap: 0.875rem; }
+#challenge h2 { font-size: 1.5rem; }
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font);
+  font-variation-settings: "MONO" 1;      /* every character the same width, for code */
+  font-variant-ligatures: none;
+  font-size: 1rem;
+  line-height: 1.5;
+  tab-size: 2;
+  resize: vertical;
 }
-.brand { display: flex; align-items: center; gap: 0.625rem; color: var(--text); font-weight: 800; text-decoration: none; white-space: nowrap; }
-main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
-section + section { margin-top: 5rem; }
-h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
-h2 + p { margin-top: 0.75rem; color: var(--muted); font-size: 1.0625rem; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem 4rem; align-items: center; padding: 4rem 0 1rem; }
-h1 { font-size: 3.25rem; font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
-.lead { margin-top: 1.25rem; }
-.lead + .lead { color: var(--text); }
-
-figure { margin-top: 2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
-img { display: block; }
-figure img { width: 100%; height: auto; }
-figure + .help { margin-top: 0.75rem; }
-.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.75rem; }
-.levels dt { font-size: 1.125rem; font-weight: 800; }
-.levels dd { margin: 0.25rem 0 0; color: var(--muted); }
-.choices { display: grid; gap: 1rem; margin-top: 1.25rem; padding-left: 1.25rem; }
-.choices ::marker { color: var(--control-line); }
-.question { padding-top: 3rem; border-top: 1px solid var(--line); }
-.question .help { margin-top: 1.25rem; }
-
-/* --------------------------------------------------------- the challenge */
-.window { border: 1px solid var(--line); border-radius: var(--radius); background: var(--pane); overflow: hidden; }
-.window-tabs { display: flex; justify-content: space-between; background: var(--page); border-bottom: 1px solid var(--line); }
-.window-tab { margin-bottom: -1px; padding: 0.5rem 1rem; border-right: 1px solid var(--line); background: var(--pane); font-size: 0.9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.125rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--on-accent);
+  padding: 0.6875rem 1.25rem;
+  border: 1.5px solid var(--main);
+  border-radius: 10px;
+  background: var(--main);
+  color: var(--on-main);
   font: inherit;
   font-weight: 700;
-  text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
-button:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
-button:active { background: var(--accent); }
-button:disabled { background: var(--raised); border-color: var(--raised); color: var(--muted); cursor: not-allowed; }
-.tool { padding: 0.5rem 0.75rem; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
-.tool:hover { background: var(--raised); color: var(--text); }
-.tool:focus-visible { outline-offset: -2px; }
-.gutter { padding: 0.75rem 0.75rem 0.75rem 1rem; color: var(--code-comment); text-align: right; user-select: none; }
-.code-comment { color: var(--code-comment); }
-.code-string { color: var(--code-string); }
-.code-keyword { color: var(--code-keyword); }
-.code-value { color: var(--code-value); }
-.code-call { color: var(--code-call); }
-.editor { display: grid; height: 18rem; grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);  font-size: 0.9375rem; line-height: 1.6; }
-.editor .gutter { height: 100%; padding-bottom: 3rem; overflow: hidden; }
-.editor-text { position: relative; }
-/* These two lie on top of each other, so their text must have exactly the same shape. */
-#code, #code-colors {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0.75rem 1rem 0.75rem 0.5rem;
-  border: 0;
-  border-radius: 0;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  letter-spacing: 0;
-  white-space: pre;
-}
-#code-colors { padding-bottom: 3rem; overflow: hidden; }
-#code { background: none; color: transparent; resize: none; overflow: auto; scrollbar-color: var(--control-line) transparent; }
-#code::selection { background: rgb(255 209 92 / 0.3); color: transparent; }
-#code:focus-visible { outline-offset: -2px; }
-.result { display: grid; gap: 0.75rem; padding: 0.875rem 1rem 1rem; border-top: 1px solid var(--line); background: var(--page); }
-.result-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.headline { font-weight: 700; overflow-wrap: anywhere; }
-.is-perfect .headline { color: var(--good); font-size: 1.125rem; }
-button[type="submit"] { flex: none; }
-.test-strip { display: flex; gap: 5px; min-height: 1.125rem; }
-.test-strip span { width: 1.125rem; height: 1.125rem; border: 1.5px solid var(--bad); border-radius: 4px; animation: fill-in 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 90ms) backwards; }
-.test-strip .pass { border-color: var(--good); background: var(--good); }
+button:hover { background: var(--main-dark); border-color: var(--main-dark); }
+button:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: progress; }
+.secondary { background: var(--page); border-color: var(--control-line); color: var(--text); font-weight: 600; }
+.secondary:hover { background: var(--soft); border-color: var(--main); }
+
+.outcome { display: grid; gap: 0.625rem; padding: 1rem 1.25rem; border-radius: 10px; background: var(--page); }
+.headline { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+.is-perfect { background: var(--good-tint); }
+.is-perfect .headline { color: var(--good); }
+/* A passed test is filled and a failed one is only an outline, so color is not the only sign. */
+.test-strip { display: flex; gap: 5px; }
+.test-strip span { width: 1.125rem; height: 1.125rem; border: 2px solid var(--bad); border-radius: 4px; animation: fill-in 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 60ms) backwards; }
+.test-strip .pass { background: var(--good); border-color: var(--good); }
 @keyframes fill-in {
   from { background: transparent; border-color: var(--line); transform: scale(0.6); }
 }
 
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.75rem; padding: 0; list-style: none; counter-reset: step; }
+.levels li { position: relative; padding-left: 3rem; counter-increment: step; }
+.levels li::before {
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 750;
+  line-height: 1;
+  content: counter(step);
+}
+.levels p { color: var(--muted); }
+
+figure { margin-top: 2rem; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+
+.choices { display: grid; gap: 0.875rem; margin-top: 1rem; padding-left: 1.25rem; }
+
 @media (max-width: 56rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; }
-  .levels { grid-template-columns: minmax(0, 1fr); }
+  .hero, .levels { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 36rem) {
-  h1 { font-size: 2.25rem; }
+  .site-header, main { padding-inline: 1.125rem; }
+  .hero { margin-top: 1.5rem; }
+  section { margin-top: 3.5rem; }
   h2 { font-size: 1.5rem; }
-  section + section { margin-top: 4rem; }
-  .editor { height: 17.5rem; }
-  .editor, #code, #code-colors { font-size: 1rem; } /* iPhones zoom in on smaller text boxes */
-  /* A whole screen would be unreadable at this size, so the picture is bigger and scrolls sideways. */
-  figure img { width: 48rem; max-width: none; }
+  .card { padding: 1.25rem; }
+  /* The pictures keep a readable size, and scroll sideways. */
+  figure { overflow-x: auto; }
+  figure img { width: 44rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
