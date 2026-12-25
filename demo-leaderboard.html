@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
-    <title>Leaderboard · Jarrabni</title>
+    <title>Free delivery leaderboard · Jarrabni</title>
     <meta name="description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jarrabni: show companies how you solve problems">
     <meta property="og:description" content="Choose a company, solve a short, realistic problem and get a score. Companies see the work. AI is allowed.">
-    <meta property="og:url" content="https://ye-181107.github.io/jarrabni/leaderboard.html">
+    <meta property="og:url" content="https://ye-181107.github.io/jarrabni/demo-leaderboard.html">
     <meta property="og:image" content="https://ye-181107.github.io/jarrabni/images/cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="627">
@@ -22,8 +22,7 @@
 <header class="site-header">
     <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Jarrabni</a>
     <nav aria-label="Main">
-        <a href="companies.html">Companies</a>
-        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="companies.html" aria-current="page">Companies</a>
         <a href="how-it-works.html">How it works</a>
         <a href="hiring.html">I'm hiring</a>
     </nav>
@@ -31,9 +30,16 @@
 
 </header>
 
+<div class="trial-nav">
+    <a href="demo-company.html">Back to Demo company</a>
+    <nav aria-label="This trial">
+        <a href="demo-trial.html">Trial</a>
+        <a href="demo-leaderboard.html" aria-current="page">Leaderboard</a>
+    </nav>
+</div>
 <main class="page">
     <h1>Leaderboard</h1>
-    <p class="lead">An example, with invented students. Real scores come with the full trials.</p>
+    <p class="lead">Free delivery, out of 100 points. This is an example with invented students.</p>
     <div class="table-box">
         <table class="board">
             <thead>
@@ -46,15 +52,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>1</td><td>atlas</td><td class="number score-cell">100</td><td class="number">3</td><td class="number">18 h 50 min</td></tr>
-                <tr><td>2</td><td>pixel_lina</td><td class="number score-cell">97.3</td><td class="number">4</td><td class="number">25 h 45 min</td></tr>
-                <tr><td>3</td><td>byte22</td><td class="number score-cell">75</td><td class="number">4</td><td class="number">36 h 50 min</td></tr>
-                <tr><td>4</td><td>samy.k</td><td class="number score-cell">46.3</td><td class="number">3</td><td class="number">12 h 40 min</td></tr>
-                <tr><td>5</td><td>nour-f</td><td class="number score-cell">20</td><td class="number">3</td><td class="number">6 h 35 min</td></tr>
+                <tr><td>1</td><td>atlas</td><td class="number score-cell">100</td><td class="number">1</td><td class="number">1 min</td></tr>
+                <tr><td>2</td><td>pixel_lina</td><td class="number score-cell">100</td><td class="number">1</td><td class="number">2 min</td></tr>
+                <tr><td>3</td><td>byte22</td><td class="number score-cell">100</td><td class="number">2</td><td class="number">2 min</td></tr>
+                <tr><td>4</td><td>samy.k</td><td class="number score-cell">83.3</td><td class="number">1</td><td class="number">1 min</td></tr>
+                <tr><td>5</td><td>nour-f</td><td class="number score-cell">83.3</td><td class="number">3</td><td class="number">4 min</td></tr>
             </tbody>
         </table>
     </div>
-    <a class="button" href="companies.html">Choose a company</a>
+    <p class="help after-menu">Equal scores: fewer tries come first, then the shorter time.</p>
 </main>
 </body>
 </html>
